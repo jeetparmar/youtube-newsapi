@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+requests
+python-dotenv
+
+yt_dlp
+openai-whisper
+transformers
+torch
+sentencepiece

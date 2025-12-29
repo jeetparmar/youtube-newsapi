@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic YouTube Player</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 2rem; }
+    input { padding: 0.5rem; font-size: 1rem; width: 300px; }
+    button { padding: 0.5rem 1rem; font-size: 1rem; margin-left: 10px; }
+    iframe { margin-top: 20px; width: 560px; height: 315px; border: none; }
+  </style>
+</head>
+<body>
+  <h2>Enter YouTube Video ID</h2>
+  <input type="text" id="videoIdInput" placeholder="e.g. dQw4w9WgXcQ" />
+  <button onclick="loadVideo()">Play Video</button>
+
+  <div id="playerContainer"></div>
+
+  <script>
+    function loadVideo() {
+      const videoId = document.getElementById('videoIdInput').value.trim();
+      if (!videoId) {
+        alert("Please enter a valid YouTube video ID.");
+        return;
+      }
+
+      const embedUrl = `https://www.youtube.com/embed/${videoId}?rel=0`;
+      document.getElementById('playerContainer').innerHTML = `
+        <iframe src="${embedUrl}" allowfullscreen></iframe>
+      `;
+    }
+  </script>
+</body>
+</html>
+
+
+
+<!-- 
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Play YouTube Video</title>
+</head>
+<body>
+  <h2>YouTube Player</h2>
+
+  <iframe width="560" height="315"
+    src="https://www.youtube.com/embed/OXigC-kRtLU?rel=0"
+    title="YouTube video player"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+
+</body>
+</html>
+
+ -->
+
+
+
+
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>YouTube Video Browser</title>
+  <style>
+    body { font-family: sans-serif; padding: 2rem; background: #f8f8f8; }
+    input, button { padding: 0.5rem; font-size: 1rem; }
+    .video-list { margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+    .video-item { background: white; padding: 1rem; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); cursor: pointer; }
+    iframe { width: 100%; height: 400px; margin-top: 1rem; border: none; }
+  </style>
+</head>
+<body>
+  <h1>YouTube Video Search</h1>
+  <input id="query" type="text" placeholder="Search YouTube videos..." />
+  <button onclick="searchVideos()">Search</button>
+
+  <div id="player"></div>
+  <div class="video-list" id="videoList"></div>
+
+  <script>
+    async function searchVideos() {
+      const query = document.getElementById('query').value;
+      const res = await fetch('http://localhost:8000/search', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: query, max_results: 6 })
+      });
+      const data = await res.json();
+      const videos = data.results;
+
+      const videoList = document.getElementById('videoList');
+      videoList.innerHTML = '';
+
+      videos.forEach(video => {
+        const div = document.createElement('div');
+        div.className = 'video-item';
+        div.innerHTML = `
+          <img src="${video.thumbnail}" width="100%" />
+          <h4>${video.title}</h4>
+        `;
+        div.onclick = () => {
+          document.getElementById('player').innerHTML = `
+            <iframe src="https://www.youtube.com/embed/${video.video_id}" allowfullscreen></iframe>
+          `;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        videoList.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html> -->
